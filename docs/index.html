@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a small furnished room, inspect a local GLB and plan a measured CAD model. English and Polish.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>Scan to CAD · My room in Blender</title>
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px clamp(16px,4vw,48px);font:16px/1.55 system-ui,sans-serif;color:#142f30;background:#f8f6f1}
+header,nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:32px}
+header a{font-weight:750;text-decoration:none}a{color:#10665f;text-underline-offset:4px}button,.pick,.primary{font:inherit;cursor:pointer;border:1px solid #aac2b8;border-radius:30px;background:transparent;padding:9px 16px;color:inherit;text-decoration:none;font-weight:600}
+button[aria-pressed=true],.primary,.pick{background:#124d49;color:white;border-color:#124d49}button:hover,.pick:hover,.primary:hover{background:#db773b;color:#151c1c}h1{font-size:clamp(38px,5.3vw,74px);line-height:1;letter-spacing:-.055em;margin:18px 0}
+h2{font-size:28px;letter-spacing:-.03em}p{color:#455d5c}small{font-weight:700;letter-spacing:.13em;color:#9e4717}
+main{display:grid;grid-template-columns:2fr 3fr;gap:32px;align-items:center}figure{margin:0;background:#e6ebe4;border-radius:26px;overflow:hidden}model-viewer{height:clamp(340px,49vw,560px);width:100%;touch-action:pan-y}figcaption{text-align:center;padding:0 12px 16px;font-size:14px}section{margin-top:42px}
+article{border-top:1px solid #b8c5ba;display:grid;grid-template-columns:1fr 2fr;gap:16px;padding:20px 0}article p{margin:0}article a{font-weight:700}
+footer{padding:24px 0;border-top:1px solid #b8c5ba}#status{min-height:1.55em;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:740px){main,article{display:block}figure{margin-top:16px}article p{margin-top:8px}header{margin-bottom:20px}button{padding:7px 12px}}
+
+.hero{display:grid;grid-template-columns:4fr 5fr;gap:28px;align-items:center}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+img{display:block;width:100%;height:auto;margin-bottom:12px}
+@media(max-width:740px){.hero,.photos{display:block}.actions{gap:16px}}
+</style>
+<header><a href="https://github.com/DyskHITACHI/kobra-s1-toolkit">DyskHITACHI / Kobra S1</a><nav aria-label="Language / Język"><button id="en" aria-pressed="true">English</button><button id="pl" aria-pressed="false">Polski</button></nav></header>
+<section id="room" style="margin:22px 0 42px">
+<div class="hero">
+<div><small data-pl="DIORAMA / BLENDER">DIORAMA / BLENDER</small>
+<h1 data-pl="Mój pokój w 3D">My room in 3D</h1>
+<p data-pl="Zacząłem od układu mebli. Potem dodałem to, po czym poznaję swój pokój — trzy monitory, lampy w kształcie heksagonów i psa przy biurku. Wszystkie ujęcia poniżej pochodzą z modelu 3D.">I started with the furniture layout. Then I added the details that make the room mine — three monitors, hexagonal lights and the dog by my desk. Every view here comes from the 3D model.</p>
+<div class="actions"><a class="primary" data-pl="Poradnik CAD" href="scan.html" id="start">CAD guide</a><a href="#viewer" data-pl="Otwórz GLB">Try GLB viewer</a></div>
+</div>
+<figure><img src="diorama.webp" alt="Blender diorama"><figcaption data-pl="Widok z góry · Blender">Overhead view · Blender</figcaption></figure>
+</div>
+<div class="photos">
+<figure><img src="Hex44.webp" alt="3D hexagonal lights"><figcaption data-pl="Oświetlenie">Lighting</figcaption></figure>
+<figure><img src="PC44.webp" alt="3D computer case"><figcaption data-pl="Obudowa PC">PC case</figcaption></figure>
+<figure><img src="Lozko44.webp" alt="3D bed"><figcaption data-pl="Kącik do spania">Bed detail</figcaption></figure>
+</div>
+</section>
+<main id="viewer"><div>
+<small data-pl="OSOBNY PRZYKŁAD / 12 M²">SEPARATE DEMO / 12 M²</small>
+<h2 data-pl="Obejrzyj pokój z każdej strony">Take a look around.</h2>
+<p data-pl="Obróć scenę i przybliż szczegóły. Przykład ma 4 × 3 m. Możesz też otworzyć własny model GLB w przeglądarce.">Orbit the scene and zoom in. This sample measures 4 × 3 m. You can also open a GLB from your device.</p>
+<div class="actions"><button class="pick" id="open" data-pl="Otwórz GLB">Open GLB</button><input id="file" type="file" accept=".glb" hidden><button id="reset" data-pl="Wróć do przykładu">Reset scene</button></div>
+<p role="status" id="status"></p>
+<p data-pl="Podgląd działa lokalnie. Wybierz samodzielny GLB do 30 MB. Tryb AR na zgodnym urządzeniu otwiera przykładowy pokój w systemowej przeglądarce AR.">Preview stays in your browser. Choose a self-contained GLB up to 30 MB. On supported phones the AR button opens the sample in your device’s AR viewer.</p>
+<a id="guide" href="scan.html" data-pl="Poradnik pomiarów i 8 promptów →">Measurement guide and 8 prompts →</a>
+</div>
+<figure><model-viewer loading="eager" id="scene" src="studio.glb" alt="Furnished room with a teal sofa and an oak table" camera-controls camera-orbit="32deg 62deg 106%" shadow-intensity="1" exposure="1.1" ar ar-modes="webxr scene-viewer quick-look"></model-viewer><figcaption data-pl="Przeciągnij, aby obrócić · Zbliż dwoma palcami">Drag to orbit · Pinch to zoom</figcaption></figure></main>
+<section>
+<h2 data-pl="Od zdjęć do sceny 3D">From photos to a 3D scene</h2>
+<article><a href="https://github.com/graphdeco-inria/gaussian-splatting">01 / Gaussian Splatting ↗</a><p data-pl="Zrób serię nakładających się zdjęć nieruchomego pokoju. Wyznacz pozycje kamer w COLMAP. Wynik pozwala zmieniać punkt widzenia. Do wymiarów użyj osobnych pomiarów. Sprawdź ograniczenia licencji badawczej.">Capture overlapping views of a still room. Solve camera positions with COLMAP. The result supports new viewpoints. Measure actual dimensions separately and review the research license.</p></article>
+<article><a href="https://github.com/Nutlope/roomGPT">02 / RoomGPT ↗</a><p data-pl="Sprawdź pomysł na wystrój na pojedynczym zdjęciu. Aplikacja korzysta z Bytescale i Replicate. Usuń prywatne szczegóły przed wysłaniem. Usługi mogą być płatne.">Try a different interior style on one photo. This separate app uses Bytescale and Replicate. Remove private details before uploading and check service costs.</p></article>
+<article><a href="https://github.com/microsoft/TRELLIS">03 / TRELLIS ↗</a><p data-pl="Wytnij pojedynczy mebel z tła i wygeneruj model na GPU. Wyeksportuj GLB. Sprawdź tył i wymiary, ponieważ niewidoczne fragmenty są szacowane.">Isolate a piece of furniture and generate an asset on a GPU. Export GLB. Inspect hidden surfaces and scale because unseen geometry is estimated.</p></article>
+<article><a href="https://github.com/ahujasid/mcp-for-blender">04 / MCP for Blender ↗</a><p data-pl="Pracuj na kopii sceny. Włącz dodatek tylko lokalnie i poproś o listę obiektów przed edycją. Ustaw rzeczywiste wymiary i wyeksportuj scenę jako GLB.">Use a copy of the scene. Connect the add-on locally and ask for an object list before editing. Set measured dimensions and export the assembled scene as GLB.</p></article>
+<article><a href="https://modelviewer.dev/">05 / model-viewer ↗</a><p data-pl="Otwórz plik powyżej. Sprawdź materiały, orientację i skalę. Do druku osobno przygotuj zamkniętą siatkę i sprawdź ją w slicerze.">Open the file above. Inspect materials, orientation and scale. For printing, prepare a separate watertight mesh and check it in your slicer.</p></article>
+</section>
+<footer><a href="studio.glb" download data-pl="Pobierz pokój GLB">Download sample GLB</a> · <a href="https://github.com/DyskHITACHI/kobra-s1-toolkit/issues" data-pl="Zgłoś problem">Report an issue</a> · <a href="LICENSE.txt">Licenses</a></footer>
+<script>
+const $=id=>document.getElementById(id),scene=$('scene'),labels=[...document.querySelectorAll('[data-pl]')].map(e=>[e,e.textContent]);
+let url,pl=false,name='',error=false;
+function statusText(){
+ $('status').textContent=error?(pl?'Nie udało się otworzyć pliku. Sprawdź format i rozmiar.':'Could not open file. Check its format and size.'):name;
+}
+function language(p){
+ pl=p;document.documentElement.lang=p?'pl':'en';
+ for(const [e,en] of labels)e.textContent=p?e.dataset.pl:en;
+ $('pl').setAttribute('aria-pressed',String(p));$('en').setAttribute('aria-pressed',String(!p));
+ $('start').href=$('guide').href=p?'scan.html?lang=pl':'scan.html';
+ scene.alt=name||(p?'Pokój z turkusową sofą i dębowym stołem':'Room with a teal sofa and an oak table');
+ statusText();
+}
+$('pl').onclick=()=>language(true);$('en').onclick=()=>language(false);
+$('open').onclick=()=>$('file').click();
+function show(file){
+ if(url)URL.revokeObjectURL(url);
+ name=file?.name||'';error=false;url=file?URL.createObjectURL(file):null;
+ scene.toggleAttribute('ar',!file);scene.src=url||'studio.glb';
+ scene.cameraOrbit='32deg 62deg 106%';scene.cameraTarget='auto auto auto';scene.fieldOfView='auto';language(pl);
+}
+$('reset').onclick=()=>show(null);
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+ if(file.size>30*1024*1024||!file.name.toLowerCase().endsWith('.glb'))throw Error();
+ const view=new DataView(await file.slice(0,20).arrayBuffer());
+ if(view.getUint32(0,true)!==0x46546c67||view.getUint32(4,true)!==2||view.getUint32(8,true)!==file.size||view.getUint32(16,true)!==0x4e4f534a)throw Error();
+ const json=JSON.parse(await file.slice(20,20+view.getUint32(12,true)).text());
+ if([...(json.buffers||[]),...(json.images||[])].some(item=>item.uri&&!item.uri.startsWith('data:')))throw Error();
+ show(file);
+ }catch{error=true;statusText()}
+};
+scene.addEventListener('error',()=>{error=true;statusText()});
+language(new URLSearchParams(location.search).get('lang')==='pl');
+</script>
+</html>

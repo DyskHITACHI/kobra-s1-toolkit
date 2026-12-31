@@ -6,8 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 [![CI](https://github.com/DyskHITACHI/kobra-s1-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/DyskHITACHI/kobra-s1-toolkit/actions/workflows/ci.yml)
 
-**Self-hosted server automation toolkit for the Anycubic Kobra S1 Combo (Rinkhals / Moonraker)** — featuring an on-demand camera handoff that keeps the official Anycubic Cloud app alive, a safe smart-plug shutoff guard, an enclosed-chamber thermal & anisotropic FEA simulator, a `.gcode` pre-flight quality linter, an ACE Pro 4-slot spool tracker, and a Home Assistant REST bridge.
-
+Measure a part, prepare a CAD prompt and check the sliced file before printing. The optional Kobra S1 bridge shows printer status in a browser or Home Assistant.
 
 ## Architecture
 
