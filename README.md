@@ -1,6 +1,6 @@
 # kobra-s1-toolkit
 
-**English** · [Polski](README.pl.md)
+**English** · [Polski](README.pl.md) · [**Download Scan to CAD ↓**](https://github.com/DyskHITACHI/kobra-s1-toolkit/releases/download/v0.3.0/Scan-to-CAD.html)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)

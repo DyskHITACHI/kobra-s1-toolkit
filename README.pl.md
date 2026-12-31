@@ -1,6 +1,6 @@
 # kobra-s1-toolkit
 
-[English](README.md) · **Polski**
+[English](README.md) · **Polski** · [**Pobierz poradnik ↓**](https://github.com/DyskHITACHI/kobra-s1-toolkit/releases/download/v0.3.0/Scan-to-CAD.html)
 
 Zestaw narzędzi serwerowych dla **Anycubic Kobra S1 Combo (Rinkhals / Moonraker)** — kamera na żądanie (`mjpg-streamer` ↔ `gkcam` bez utraty podglądu w aplikacji Anycubic), bezpieczne odcinanie zasilania gniazdkiem (`safe-off`), symulator temperatury komory i anizotropowego FEA (`ks1-sim`), linter `.gcode` (`kobra-preflight`), rejestr 4 szpul ACE Pro (`kobra-spool`), mostek Home Assistant + dashboard (`kobra-ha-bridge`) i alerty (`kobra-notify`).
 
