@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-pl="Od skanu do CAD · Kobra S1">Scan to CAD · Kobra S1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1080px;padding:clamp(16px,4vw,48px);background:#0b1425;color:#e5edf8;font:16px/1.55 system-ui,sans-serif}
+header,section{margin-bottom:20px}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.15;letter-spacing:-.04em}
+h2{font-size:21px}
+p,li{color:#c0cfe2}
+small,a,summary,output{color:#83e5dc}
+small{display:block;font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+section{padding:clamp(16px,3vw,26px);border:1px solid #30415b;border-radius:18px;background:#142238}
+button,input,textarea,select{font:inherit;border:1px solid #47617c;color:inherit;background:#0b172a;padding:10px 12px;border-radius:9px;min-width:0}
+input,textarea,select{width:100%;margin:5px 0 12px}
+button,summary{cursor:pointer;font-weight:650}
+button:hover,button[aria-pressed=true],#copy{background:#83e5dc;color:#0b172a}
+:focus-visible{outline:3px solid #ffca7a}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+ol{padding-left:22px}
+li{margin:8px 0}
+details{border-top:1px solid #30415b;padding-top:12px;margin-top:12px}
+summary{margin-bottom:10px}
+.columns,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+label{display:block;min-width:0}
+textarea{resize:vertical;display:block}
+#prompt{font-size:15px;line-height:1.55}
+output{display:block;margin-top:10px}
+@media(max-width:760px){.columns{display:block}.pair{gap:8px}}
+
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+article{display:flex;flex-direction:column;background:#0b172a;border:1px solid #354c67;border-radius:14px;padding:20px;min-width:0}
+article small{color:#8acbff;margin:0}
+article h3{margin:6px 0;font-size:1.24rem}
+article details{margin:0 0 16px}
+article button{margin-top:auto;color:#83e5dc}
+article button:hover{color:#0b172a}
+#stage{scroll-margin:20px}
+</style>
+<nav style="justify-content:flex-end" aria-label="Language / Język">
+<button lang="en" aria-pressed="true" id="en">English</button>
+<button lang="pl" aria-pressed="false" id="pl">Polski</button>
+</nav>
+<header>
+<small data-pl="KOBRA S1 &nbsp; / &nbsp; WARSZTAT">KOBRA S1 / WORKSHOP</small>
+<h1 data-pl="Od skanu do CAD">Scan to CAD</h1>
+<p data-pl="Wybierz metodę, zmierz część i skopiuj instrukcję dla AI. Możesz zacząć bez wymiarów. Pierwszy prompt pomoże ustalić, czego brakuje.">Choose a capture method, measure your part and copy a prompt. No measurements yet? The first prompt helps you decide what to measure.</p>
+</header>
+<section>
+<h2 data-pl="1. Przygotuj materiał">1. Capture the part</h2>
+<nav aria-label="Method">
+<button aria-pressed="true" data-method="photos" data-pl="Zdjęcia + suwmiarka">Photos + calipers</button>
+<button aria-pressed="false" data-method="lidar" data-pl="LiDAR">LiDAR</button>
+<button aria-pressed="false" data-method="mesh" data-pl="Fotogrametria">Photogrammetry</button>
+</nav>
+<div id="photos">
+<b data-pl="Mała część, uchwyt lub adapter · wystarczy aparat telefonu">Small part, mount or adapter · any phone camera</b>
+<ol>
+<li data-pl="Połóż część na matowym tle w rozproszonym świetle. Ustaw aparat na 1×, wyłącz tryb portretowy. Odsuń telefon, jeśli obraz jest nieostry.">Place the part on a matte background in diffuse light. Use 1× and disable portrait mode. Move back if the edges look blurry.</li>
+<li data-pl="Zrób osobne zdjęcia z góry, przodu i boku. Trzymaj aparat prostopadle do każdej powierzchni. Dodaj ujęcie pod kątem oraz spód i zbliżenie mocowania.">Take separate top, front and side views, keeping the camera square to each face. Add an angled view, the underside and a close-up of the mounting points.</li>
+<li data-pl="Umieść podziałkę obok mierzonej krawędzi na tej samej wysokości. Linijka na stole nie wyznacza skali górnej powierzchni wysokiej części.">Put a ruler beside the edge at the same height. A ruler on the table cannot establish scale for the top of a tall part.</li>
+<li data-pl="Oznacz zdjęcia numerami. Zmierz suwmiarką wymiary zewnętrzne, otwory, głębokości i grubość ścianek. Dołącz zdjęcie elementu, z którym część ma się łączyć.">Number the photos. Measure the outside dimensions, bores, depths and wall thickness with calipers. Include a photo of the mating part.</li>
+</ol>
+</div>
+<div id="lidar" hidden>
+<b data-pl="Wnęka, mebel lub otoczenie części · urządzenie z LiDAR-em">Recess, furniture or installation area · LiDAR device</b>
+<ol>
+<li data-pl="W Polycam wybierz Space i skanowanie z LiDAR-em. Jeśli urządzenie nie obsługuje LiDAR-u, przejdź do zdjęć. Drobne zaczepy i otwory zmierz osobno.">In Polycam select Space with LiDAR. If your device lacks LiDAR, use the photo workflow. Measure small clips and holes separately.</li>
+<li data-pl="Wybierz dwa odcinki między łatwymi do odnalezienia punktami, najlepiej w różnych kierunkach. Zmierz oba miarką. Pierwszy posłuży do skali, drugi do kontroli.">Choose two spans with clear endpoints, preferably in different directions. Measure both with a tape. Use one for scale and the other as an independent check.</li>
+<li data-pl="Przejdź powoli wzdłuż obiektu, wróć na innej wysokości. Obejrzyj narożniki i miejsca montażu. Przed obróbką zachowaj kopię oryginału.">Move slowly along the object and return at a different height. Check corners and mounting points. Keep a copy of the original scan before editing.</li>
+<li data-pl="Przetwórz skan. Przytnij otoczenie i wyeksportuj siatkę np. OBJ, jeśli plan na to pozwala. W edytorze sprawdź jednostki i oba odcinki. Bez eksportu użyj zrzutów z oznaczonymi punktami i podaj rzeczywiste pomiary.">Process the scan, crop the surroundings and export a mesh such as OBJ if your plan allows it. Check units and both spans in your editor. Without export, use screenshots with marked endpoints and supply real measurements.</li>
+</ol>
+</div>
+<div id="mesh" hidden>
+<b data-pl="Nieregularny kształt · rekonstrukcja z wielu zdjęć, bez LiDAR-u">Irregular shapes · reconstruct from multiple photos without LiDAR</b>
+<ol>
+<li data-pl="W Polycam wybierz Object → Photogrammetry. Ustaw nieruchomy przedmiot na tle z widoczną fakturą. Umieść obok stabilny wzorzec znanej długości.">In Polycam select Object → Photogrammetry. Keep the object still against a textured background. Place a fixed reference of known length beside it.</li>
+<li data-pl="Obejdź przedmiot na trzech wysokościach. Zacznij od 20–30 ostrych zdjęć na okrążenie, z dużym pokryciem sąsiednich kadrów. Nie przesuwaj przedmiotu ani wzorca.">Walk around the object at three heights. Start with 20–30 sharp, heavily overlapping shots per pass. Keep the part and reference still.</li>
+<li data-pl="Po przetworzeniu sprawdź, czy siatka nie ma dziur lub podwójnych krawędzi. Odbicia, szkło i gładkie powierzchnie mogą zniekształcać wynik. Niewidoczny spód sfotografuj osobno do dokumentacji.">After processing, check for gaps or doubled edges. Reflections, glass and plain surfaces may distort the mesh. Document the hidden underside separately.</li>
+<li data-pl="Wyeksportuj dostępną siatkę lub zrzuty widoków. Ustaw skalę według wzorca i sprawdź drugi wymiar suwmiarką. Do AI dołącz też kilka czytelnych ujęć.">Export the available mesh or screenshots. Set scale using the reference and check a second dimension with calipers. Include several clear photos for the AI.</li>
+</ol>
+</div>
+<a href="https://learn.poly.cam/hc/en-us/articles/48565771018772-Which-Capture-Mode-Should-I-Use" data-pl="Porównanie trybów Polycam ↗">Compare Polycam capture modes ↗</a>
+<details><summary data-pl="Jak sprawdzić skalę i rozstaw otworów?">How do I check scale and hole spacing?</summary>
+<p data-pl="Po imporcie do CAD ustaw milimetry. Jeżeli odcinek 100 mm ma w modelu 98 mm, przeskaluj wszystkie osie przez 100 ÷ 98 ≈ 1,0204. Następnie zmierz drugi odcinek. Jeśli błąd przekracza dopuszczalną tolerancję, powtórz pomiar lub skan. Zachowaj oryginał.">Use millimeters in CAD. If a real 100 mm span measures 98 mm in the model, scale all axes by 100 ÷ 98 ≈ 1.0204. Check the second span. If the error exceeds your tolerance, repeat the measurement or scan. Keep the original.</p>
+<p data-pl="Dla dwóch równych otworów zmierz odległość między skrajnymi zewnętrznymi krawędziami wzdłuż osi środków i odejmij jedną średnicę. Przykład — 45 mm − 5 mm = 40 mm między środkami. Podaj też położenie osi względem brzegu.">For two equal holes, measure across their farthest edges along the centerline and subtract one diameter. Example — 45 mm − 5 mm = 40 mm center to center. Also locate the centers relative to the edge.</p>
+</details>
+</section>
+<section id="tools">
+<small data-pl="NARZĘDZIA / OD SKANU DO MODELU">TOOLS / FROM SCAN TO MODEL</small>
+<h2 data-pl="Co chcesz uzyskać?">What do you want to make?</h2>
+<p data-pl="Wybierz zadanie. Przycisk pod instrukcją ustawi odpowiedni prompt i zachowa Twoje wymiary.">Choose a task. The button below each guide selects its prompt and keeps your measurements.</p>
+<div class="toolgrid">
+<article>
+<small>01 &nbsp; / &nbsp; STEP · F3D</small>
+<h3>Autodesk Fusion</h3>
+<p data-pl="Części mechaniczne i dokładne otwory. Do konwersji wystarczą narzędzia Fusion.">Mechanical parts and precise bores. Start with Fusion’s built-in mesh tools.</p>
+<details><summary data-pl="Od siatki do bryły">From mesh to solid</summary>
+<ol>
+<li data-pl="Insert → Insert Mesh. Wczytaj STL lub OBJ, ustaw jednostki i sprawdź dwa wymiary przez Inspect → Measure. Dla zdjęcia użyj Insert → Canvas, potem Calibrate na znanym odcinku.">Insert → Insert Mesh. Load STL or OBJ, set units and verify two spans with Inspect → Measure. For a photo use Insert → Canvas, then Calibrate against a known span.</li>
+<li data-pl="Zachowaj kopię. W Mesh sprawdź Repair, w razie potrzeby użyj Reduce i Generate Face Groups. Wybierz Modify → Convert Mesh. Faceted zachowuje trójkąty. Jeśli licencja pozwala, wypróbuj Prismatic dla płaszczyzn i walców.">Keep a copy. In Mesh, inspect with Repair, then use Reduce and Generate Face Groups as needed. Choose Modify → Convert Mesh. Faceted keeps triangles. Try Prismatic for planes and cylinders if your license allows it.</li>
+<li data-pl="Otwarta siatka może dać powierzchnię. Przy niedokładnym skanie odtwórz profile szkicami z wymiarami, użyj Extrude i Hole. Sprawdź bryłę i rozstaw osi. Zapisz projekt Fusion i wyeksportuj STEP.">An open mesh can yield a surface. For noisy scans rebuild dimensioned sketches with Extrude and Hole. Verify the solid and center spacing. Save the Fusion project and export STEP.</li>
+</ol>
+<a href="https://help.autodesk.com/view/fusion360/ENU/?contextId=MESH-CONVERT-TO-SOLID">Autodesk · Convert Mesh ↗</a>
+</details>
+<button data-stage="4" data-pl="Prompt do Fusion">Fusion prompt</button>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; STL · OBJ</small>
+<h3>Blender</h3>
+<p data-pl="Organiczne kształty i naprawa siatki. Dodatek 3D Print Toolbox pomaga wykryć błędy przed drukiem.">Organic shapes and mesh repair. Use 3D Print Toolbox to catch print issues.</p>
+<details><summary data-pl="Instalacja i kontrola siatki">Install and inspect</summary>
+<ol>
+<li data-pl="Edit → Preferences → Get Extensions. Wyszukaj 3D Print Toolbox i wybierz Install. Przy pracy offline pobierz zgodny ZIP i wybierz Install from Disk w menu ustawień rozszerzeń.">Edit → Preferences → Get Extensions. Search for 3D Print Toolbox and select Install. Offline, download a compatible ZIP and use Install from Disk in the extensions menu.</li>
+<li data-pl="File → Import → STL lub OBJ. Zachowaj kopię, sprawdź Dimensions w panelu N → Item, skoryguj skalę i użyj Ctrl+A → Scale. W trybie edycji zaznacz wszystko i przelicz normalne przez Shift+N.">File → Import → STL or OBJ. Keep a copy, check Dimensions in N → Item, correct the scale and apply Ctrl+A → Scale. In Edit Mode select all and recalculate normals with Shift+N.</li>
+<li data-pl="W panelu N otwórz 3D Print → Check All. Obejrzyj otwarte krawędzie, przecięcia oraz cienkie miejsca. Po naprawie ponów test. Eksportuj zaznaczoną część do STL i sprawdź wymiary w slicerze.">Open N → 3D Print → Check All. Inspect open edges, intersections and thin areas. Recheck after repairs. Export the selected part as STL and verify size in the slicer.</li>
+</ol>
+<a href="https://extensions.blender.org/add-ons/print3d-toolbox/">3D Print Toolbox ↗</a>
+</details>
+<button data-stage="5" data-pl="Prompt do Blendera">Blender prompt</button>
+</article>
+<article>
+<small>03 &nbsp; / &nbsp; CAD · 3D</small>
+<h3 data-pl="Wyszukaj model">Find a model</h3>
+<p data-pl="3Dfindit do części katalogowych w Fusion. Blendkit (BlenderKit) do modeli i materiałów w Blenderze.">3Dfindit for catalog parts in Fusion. Blendkit (BlenderKit) for models and materials in Blender.</p>
+<details><summary data-pl="Wyszukiwanie i licencje">Search and licensing</summary>
+<p data-pl="Fusion na Windows — sprawdź zgodność w Autodesk App Store, zainstaluj 3Dfindit i uruchom Fusion ponownie. Szukaj po numerze producenta, np. łożysko 608-2RS. Sprawdź kartę wymiarową przed wstawieniem części.">Fusion on Windows — check compatibility in Autodesk App Store, install 3Dfindit and restart Fusion. Search by manufacturer part number, e.g. bearing 608-2RS. Check the dimensional drawing before inserting the part.</p>
+<a href="https://apps.autodesk.com/FUSION/en/Detail/HelpDoc?appId=6281857717401730041&amp;appLang=en&amp;os=Win64">3Dfindit · Autodesk ↗</a>
+<p data-pl="Blender — pobierz ZIP Blendkit, zainstaluj przez Preferences → Add-ons → Install from Disk i włącz dodatek. Wybierz Models lub Materials, wpisz np. brushed aluminium. Sprawdź cenę, licencję i możliwość dalszego udostępniania pliku.">Blender — download the Blendkit ZIP, use Preferences → Add-ons → Install from Disk and enable it. Choose Models or Materials and try brushed aluminium. Verify price, license and whether the file may be redistributed.</p>
+<a href="https://www.blenderkit.com/get-blenderkit/">Blendkit ↗</a> · <a href="https://www.printables.com/" data-pl="Modele do druku ↗">Printable models ↗</a>
+</details>
+<button data-stage="6" data-pl="Prompt do szukania modeli">Model search prompt</button>
+</article>
+<article>
+<small>04 &nbsp; / &nbsp; PBR · GLB</small>
+<h3 data-pl="Tekstury i materiały">Textures and materials</h3>
+<p data-pl="Poly Haven udostępnia materiały CC0 do pobrania bezpłatnie. Opcjonalny dodatek integruje je z Asset Browser.">Download free CC0 materials from Poly Haven. Its optional add-on integrates with the Asset Browser.</p>
+<details><summary data-pl="Podłącz mapy PBR">Connect PBR maps</summary>
+<p data-pl="Zacznij od zestawu 2K i rozłóż UV. W Shader Editor podłącz kolor sRGB do Base Color w Principled BSDF. Ustaw Roughness i Normal na Non-Color. Mapę normalnych OpenGL podłącz przez węzeł Normal Map do Normal.">Start with a 2K set and unwrap the UVs. In Shader Editor connect sRGB color to Principled BSDF Base Color. Set Roughness and Normal to Non-Color. Route the OpenGL normal texture through a Normal Map node into Normal.</p>
+<p data-pl="Sprawdź wielkość wzoru na modelu. Do prezentacji wyeksportuj GLB i otwórz ponownie. STL nie zapisuje tekstur. Fizyczny relief wymaga geometrii i kontroli grubości.">Check pattern scale. Export GLB for presentation and reopen it. STL carries no textures. Physical relief requires geometry and a thickness check.</p>
+<a href="https://polyhaven.com/textures">Poly Haven ↗</a> · <a href="https://polyhaven.com/plugins/blender">Asset Browser ↗</a> · <a href="https://ambientcg.com/">ambientCG ↗</a>
+</details>
+<button data-stage="7" data-pl="Prompt do tekstur">Texture prompt</button>
+</article>
+</div>
+</section>
+<div class="columns">
+<section>
+<h2 data-pl="2. Opisz część">2. Describe your part</h2>
+<p data-pl="Wszystkie pola są opcjonalne. Podawaj wymiary w mm. Puste oznaczają brak danych.">All fields are optional. Enter measurements in mm. Leave unknown values blank.</p>
+<form autocomplete="off" id="spec">
+<label data-pl="Co chcesz wykonać?">What are you making?<input id="goal" data-hint="np. osłona na profil" placeholder="e.g. cover for a rail"></label>
+<div class="pair">
+<label data-pl="Szerokość X">Width X<input id="x" inputmode="decimal" data-hint="mm" placeholder="mm"></label>
+<label data-pl="Głębokość Y">Depth Y<input id="y" inputmode="decimal" data-hint="mm" placeholder="mm"></label>
+<label data-pl="Wysokość Z">Height Z<input id="z" inputmode="decimal" data-hint="mm" placeholder="mm"></label>
+<label data-pl="Grubość ścianki">Wall thickness<input id="wall" inputmode="decimal" data-hint="mm" placeholder="mm"></label>
+</div>
+<label data-pl="Skala i drugi pomiar kontrolny">Scale and independent check<textarea id="scale" rows="2" data-hint="np. AB = 100 mm, CD = 62,5 mm na zdjęciu 1" placeholder="e.g. AB = 100 mm, CD = 62.5 mm in photo 1"></textarea></label>
+<label data-pl="Otwory, mocowanie, pasowanie i tolerancje">Holes, mounts, fit and tolerances<textarea id="fit" rows="3" data-hint="np. średnica, rozstaw osi, odległość od krawędzi, luz na stronę" placeholder="e.g. diameter, center spacing, edge offsets, clearance per side"></textarea></label>
+<label data-pl="Materiał, obciążenie i warunki pracy">Material, load and environment<textarea id="use" rows="2" data-hint="np. PETG, wewnątrz, bez obciążenia" placeholder="e.g. PETG, indoors, unloaded"></textarea></label>
+<button type="button" id="example" data-pl="Wstaw przykład">Load example</button>
+<button type="reset" data-pl="Wyczyść pola">Clear fields</button>
+</form>
+<output id="warning" role="alert"></output>
+</section>
+<section>
+<h2 data-pl="3. Skopiuj prompt">3. Copy a prompt</h2>
+<label data-pl="Etap pracy">Design stage<select id="stage">
+<option data-pl="Lista brakujących pomiarów">Missing measurements</option>
+<option data-pl="Projekt parametryczny CAD">Parametric CAD design</option>
+<option data-pl="Kontrola gotowego modelu">Model inspection</option>
+<option data-pl="Poprawka po próbie pasowania">Adjust after a fit test</option>
+<option data-pl="Fusion · edytowalna bryła">Fusion · editable solid</option>
+<option data-pl="Blender · siatka do druku">Blender · printable mesh</option>
+<option data-pl="Znajdź model">Source a model</option>
+<option data-pl="Konfiguracja materiału PBR">PBR material setup</option>
+</select></label>
+<textarea id="prompt" aria-label="Generated prompt" rows="17" readonly></textarea>
+<button id="copy" data-pl="Kopiuj prompt">Copy prompt</button>
+<output id="result" role="status"></output>
+</section>
+</div>
+<section>
+<h2 data-pl="4. Użyj AI i sprawdź wynik">4. Use AI and verify the result</h2>
+<ol>
+<li data-pl="Otwórz nową rozmowę w narzędziu AI obsługującym obrazy. Usuń z załączników twarze, adresy i lokalizację GPS. Panel tworzy tylko tekst lokalnie. Sprawdź zasady prywatności aplikacji skanującej i wybranego AI.">Start a new chat with an AI tool that accepts images. Remove faces, addresses and GPS metadata. This page generates text locally. Check the privacy settings in your scanning app and AI service.</li>
+<li data-pl="Dołącz zdjęcia lub zrzuty skanu. Jeśli narzędzie odczytuje siatki, dołącz też model i jednostki. Wklej pierwszy prompt. Uzupełnij formularz po wykonaniu brakujących pomiarów.">Attach photos or scan screenshots. If the tool can read meshes, include the model and units. Paste the first prompt. Take the missing measurements and update the form.</li>
+<li data-pl="W tej samej rozmowie wklej prompt CAD. Jeśli dostaniesz kod build123d, sprawdź go przed uruchomieniem w osobnym środowisku. Poproś o pliki STEP do edycji i STL do przygotowania druku, jeśli AI może uruchomić kod.">Paste the CAD prompt in the same chat. Review generated build123d code before running it in an isolated environment. If the tool can execute code, ask for STEP for editing and STL for slicing.</li>
+<li data-pl="Otwórz STEP w CAD, porównaj wymiary i przekroje. W slicerze sprawdź gabaryty STL, otwory i podgląd warstw. Do kontroli AI dołącz tabelę pomiarów z CAD lub zrzuty z wymiarami.">Open the STEP file in CAD and compare dimensions and cross sections. Check STL size, holes and layer previews in the slicer. Attach a table of CAD measurements or dimensioned screenshots for AI inspection.</li>
+<li data-pl="Przed pełnym wydrukiem przetestuj mały fragment mocowania w docelowej orientacji i materiale. Do ostatniego promptu dopisz pomiar próbki oraz gdzie jest za ciasno lub za luźno.">Test a small section of the mount in the intended orientation and material before printing the whole part. Add the measured sample size and any tight or loose spots to the last prompt.</li>
+</ol>
+</section>
+<script>
+const el = id => document.getElementById(id);
+const methods = document.querySelectorAll('[data-method]');
+let pl = false;
+const englishTasks = [
+  'Start with a measurement plan. Identify up to five critical missing details. Explain where to place the calipers or how to take each additional photo. Wait for my answers.',
+  'Design a parametric FDM part. Confirm critical dimensions and fit first. Stop and ask if any are missing. Then provide complete Python build123d code with millimeter parameters, solid validation and STEP and STL export. Explain how to run it and suggest print orientation and a fit coupon. Distinguish tests run from tests proposed.',
+  'Compare the model with the measurements. Tabulate feature | actual measurement | CAD | CAD minus measurement | tolerance | result. Do not claim compliance without a tolerance. Check units, axes, bores, walls and interference. List manual checks.',
+  'Compare the test piece with CAD and the mating part. Separate design errors from printing deviations. Ask for missing results. Suggest the smallest parameter change, distinguish per-side and total clearance, and plan a retest.',
+  "Guide me through Autodesk Fusion from photo or scan to STEP. Identify missing dimensions first. Give menu paths, sketch planes, constraints, user parameters and feature order. Explain when to rebuild instead of converting. Include a license-compatible fallback, solid check and two reference measurements.",
+  "Give a non-destructive Blender workflow for this part. Include scale, normals, 3D Print Toolbox diagnostics, targeted repairs, checks for lost features and STL export. Request missing measurements.",
+  "Find up to three compatible downloadable models. Ask for the intended use and required format. Provide verified source links, author, format, dimensions, cost, license and redistribution terms. If browsing is unavailable provide precise search phrases only.",
+  "Ask about the desired finish. Find up to three CC0 PBR sets with verified source and license links, or give search terms if offline. Explain UV scale, color spaces, Blender node wiring and GLB validation. Distinguish visual shading from printable relief."
+];
+const tasks = [
+  'Zacznij od planu pomiarów. Wskaż maksymalnie pięć najważniejszych braków. Dla każdego podaj dokładnie, gdzie przyłożyć suwmiarkę lub jak wykonać dodatkowe zdjęcie. Zaczekaj na moje odpowiedzi.',
+  'Zaprojektuj parametryczny model do druku FDM. Najpierw potwierdź wymiary krytyczne i pasowanie. Jeśli ich brakuje, zadaj pytania i zatrzymaj się. Potem przygotuj kompletny kod Python build123d z parametrami w mm, kontrolą poprawności bryły i eksportem STEP oraz STL. Podaj sposób uruchomienia, orientację i pomysł na próbkę pasowania. Oddziel wykonane testy od proponowanych.',
+  'Porównaj model z pomiarami. Podaj tabelę cecha | pomiar | CAD | różnica CAD minus pomiar | tolerancja | wynik. Bez tolerancji nie orzekaj zgodności. Sprawdź jednostki, osie, otwory, grubości i kolizje. Podaj, co wymaga ręcznej kontroli.',
+  'Porównaj pomiary próbki z CAD i elementem współpracującym. Oddziel błąd modelu od odchyłki druku. Jeśli brakuje wyników, zapytaj o nie. Zaproponuj najmniejszą zmianę parametru, rozróżnij luz na stronę i całkowity, podaj plan ponownej próby.',
+  "Poprowadź mnie w Autodesk Fusion od zdjęcia lub skanu do STEP. Wskaż braki pomiarów, ścieżki menu, płaszczyzny szkiców, więzy, parametry i kolejność operacji. Wyjaśnij, kiedy odtworzyć część ze szkiców. Uwzględnij ograniczenia licencji, kontrolę bryły i dwa pomiary.",
+  "Podaj kroki pracy na kopii w Blenderze. Uwzględnij skalę, normalne, diagnostykę 3D Print Toolbox, miejscowe naprawy, kontrolę detali i eksport STL. Zapytaj o brakujące pomiary.",
+  "Znajdź do trzech pasujących modeli. Zapytaj o zastosowanie i format. Podaj sprawdzone linki źródłowe, autora, format, wymiary, koszt, licencję i zasady redystrybucji. Bez dostępu do sieci podaj tylko dokładne frazy wyszukiwania.",
+  "Zapytaj o wykończenie. Wyszukaj do trzech zestawów PBR CC0 ze sprawdzonymi linkami do źródła i licencji. Offline podaj frazy do wyszukania. Opisz skalę UV, przestrzenie barw, węzły Blendera i weryfikację GLB. Oddziel efekt wizualny od drukowanego reliefu."
+];
+const fields = ['goal','x','y','z','wall','scale','fit','use'];
+function update(){
+  const active = document.querySelector('[data-method][aria-pressed=true]');
+  const invalid = fields.slice(1,5).filter(id => {
+    const value = el(id).value.trim().replace(',','.');
+    const bad = value && (!/^\d+(\.\d+)?$/.test(value) || !(Number(value)>0) || !Number.isFinite(Number(value)));
+    el(id).setAttribute('aria-invalid',String(Boolean(bad)));
+    return bad;
+  });
+  el('warning').textContent = invalid.length ? (pl ? 'Podaj dodatnie liczby bez jednostek lub zostaw puste pola. Popraw pola — ' : 'Enter positive numbers without units or leave blank. Check — ')+invalid.map(id=>el(id).parentNode.textContent).join(', ') : '';
+  el('copy').disabled = !!invalid.length;
+  const data = fields.flatMap((id,i) => {
+    const v = el(id).value.trim();
+    return v ? [el(id).parentNode.textContent+' — '+v+(i>=1 && i<=4?' mm':'')] : [];
+  });
+  el('prompt').value = invalid.length ? '' : [
+    (pl ? 'Odpowiedz po polsku jako projektant CAD. Metoda dokumentacji — ' : 'Respond in English as a CAD designer. Capture method — ')+active.textContent+'.',
+    ...data,
+    pl ? 'Rozróżnij pomiary rzeczywiste, szacunki i niewiadome. Nie zgaduj wymiarów ani ukrytej geometrii. Sprawdź skalę na drugim niezależnym wymiarze, jeśli masz dane. Jeśli nie widzisz załącznika lub nie potrafisz go otworzyć, powiedz to i poproś o odpowiednie widoki.' : 'Separate measurements, estimates and unknowns. Never guess dimensions or hidden geometry. Verify scale against an independent second measurement when available. If an attachment is missing or unreadable, say so and request the views you need.',
+    (pl ? tasks : englishTasks)[el('stage').selectedIndex]
+  ].join('\n\n');
+  el('result').textContent = '';
+}
+methods.forEach(button => button.onclick = () => {
+  methods.forEach(b => {
+    b.setAttribute('aria-pressed',String(b===button));
+    el(b.dataset.method).hidden = b!==button;
+  });
+  update();
+});
+document.querySelectorAll('[data-stage]').forEach(button => button.onclick = () => {
+  el('stage').selectedIndex = Number(button.dataset.stage);
+  update();
+  el('stage').focus();
+  el('stage').scrollIntoView({block:'center'});
+});
+el('spec').oninput = el('stage').onchange = update;
+el('spec').onreset = () => setTimeout(update,0);
+const exampleValues = pl => pl ? ['Płytka dystansowa z dwoma otworami przelotowymi','60','20','4','','Kontrola rozstawu osi 40 mm, odległość między zewnętrznymi krawędziami otworów 45 mm','Dwa otwory Ø5 mm, środki (10, 10) i (50, 10) mm od lewego dolnego rogu w widoku z góry. Tolerancja rozstawu ±0,2 mm.','PLA, wewnątrz, prototyp bez obciążenia'] : ['Spacer plate with two through holes','60','20','4','','Check center spacing 40 mm, outside span 45 mm','Two Ø5 mm holes at (10, 10) and (50, 10) mm from bottom left in top view. Spacing tolerance ±0.2 mm.','PLA, indoor, unloaded prototype'];
+el('example').onclick = () => {
+  if(fields.some(id=>el(id).value) && !confirm(pl ? 'Zastąpić wpisane dane przykładem?' : 'Replace your entries with the example?')) return;
+  const sample = exampleValues(pl);
+  fields.forEach((id,i)=>el(id).value=sample[i]);
+  update();
+};
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('prompt').value);
+    el('result').textContent=pl ? 'Skopiowano. Dołącz materiały w rozmowie z AI.' : 'Copied. Attach your files in the AI chat.';
+  } catch {
+    el('prompt').focus();
+    el('prompt').select();
+    el('result').textContent=pl ? 'Tekst zaznaczony. Wybierz Kopiuj lub naciśnij Ctrl+C / ⌘C.' : 'Text selected. Choose Copy or press Ctrl+C / ⌘C.';
+  }
+};
+const labels = [...document.querySelectorAll('[data-pl]')].map(node=>[node,node.firstChild.nodeValue]);
+const hints = [...document.querySelectorAll('[data-hint]')].map(node=>[node,node.placeholder]);
+function language(polish){
+  const before = exampleValues(pl);
+  const after = exampleValues(polish);
+  fields.forEach((id,i)=>{
+    if(before[i] && el(id).value===before[i]) el(id).value=after[i];
+  });
+  pl = polish;
+  document.documentElement.lang = pl ? 'pl' : 'en';
+  el('en').setAttribute('aria-pressed',String(!pl));
+  el('pl').setAttribute('aria-pressed',String(pl));
+  el('prompt').setAttribute('aria-label',pl ? 'Gotowy prompt' : 'Generated prompt');
+  methods[0].parentNode.setAttribute('aria-label',pl ? 'Metoda' : 'Method');
+  for(const [node,en] of labels) node.firstChild.nodeValue = pl ? node.dataset.pl : en;
+  for(const [node,en] of hints) node.placeholder = pl ? node.dataset.hint : en;
+  update();
+}
+el('en').onclick = () => language(false);
+el('pl').onclick = () => language(true);
+language(new URLSearchParams(location.search).get('lang')==='pl');
+</script>
+</html>

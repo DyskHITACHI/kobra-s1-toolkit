@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kobra-s1-toolkit"
+version = "0.3.0"
+description = "Server automation toolkit for Anycubic Kobra S1 Combo (Rinkhals / Moonraker): on-demand camera handoff, safe smart-plug guard, thermal chamber & FEA simulator, G-code preflight linter, ACE Pro spool tracker, and Home Assistant bridge."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "DyskHITACHI" }]
+keywords = ["3d-printing", "anycubic", "kobra-s1", "moonraker", "rinkhals", "home-assistant", "fea", "gcode"]
+
+[project.scripts]
+kobra = "kobra_s1_toolkit.cli:main"
+ks1-sim = "kobra_s1_toolkit.sim:main"
+kobra-preflight = "kobra_s1_toolkit.preflight:main"
+kobra-spool = "kobra_s1_toolkit.spool:main"
+kobra-ha-bridge = "kobra_s1_toolkit.ha_bridge:main"
+kobra-notify = "kobra_s1_toolkit.notify:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kobra_s1_toolkit = ["scan.html"]

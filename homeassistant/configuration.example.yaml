@@ -1,0 +1,23 @@
+# Add to Home Assistant configuration.yaml (replace 192.0.2.15 with your bridge host IP)
+rest:
+  - resource: http://192.0.2.15:8787/api/status
+    scan_interval: 10
+    sensor:
+      - name: "Kobra S1 State"
+        value_template: "{{ value_json.state }}"
+      - name: "Kobra S1 Progress"
+        unit_of_measurement: "%"
+        value_template: "{{ value_json.progress_pct }}"
+      - name: "Kobra S1 Nozzle Temp"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        value_template: "{{ value_json.nozzle_temp }}"
+      - name: "Kobra S1 Bed Temp"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        value_template: "{{ value_json.bed_temp }}"
+
+camera:
+  - platform: generic
+    name: "Kobra S1 Snapshot"
+    still_image_url: http://192.0.2.15:8787/api/camera.jpg
