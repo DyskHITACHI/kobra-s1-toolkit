@@ -2,7 +2,7 @@
 
 [English](README.md) · **Polski** · [**Pobierz poradnik ↓**](https://github.com/DyskHITACHI/kobra-s1-toolkit/releases/download/v0.3.0/Scan-to-CAD.html)
 
-[**Obejrzyj dioramę**](https://dyskhitachi.github.io/kobra-s1-toolkit/?lang=pl) · [Otwórz poradnik CAD](https://dyskhitachi.github.io/kobra-s1-toolkit/scan.html?lang=pl)
+[**Obejrzyj dioramę**](https://dyskhitachi.github.io/kobra-s1-toolkit/?lang=pl) · [Otwórz poradnik CAD](https://dyskhitachi.github.io/kobra-s1-toolkit/scan.html?lang=pl) · [Dyskusje](https://github.com/DyskHITACHI/kobra-s1-toolkit/discussions)
 
 [![Diorama pokoju w Blenderze](docs/diorama.webp)](https://dyskhitachi.github.io/kobra-s1-toolkit/?lang=pl)
 

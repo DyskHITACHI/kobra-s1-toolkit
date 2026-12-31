@@ -2,13 +2,14 @@
 
 **English** · [Polski](README.pl.md) · [**Download Scan to CAD ↓**](https://github.com/DyskHITACHI/kobra-s1-toolkit/releases/download/v0.3.0/Scan-to-CAD.html)
 
-[**See the Blender diorama and try the GLB viewer**](https://dyskhitachi.github.io/kobra-s1-toolkit/) · [Open the CAD guide](https://dyskhitachi.github.io/kobra-s1-toolkit/scan.html)
+[**See the Blender diorama and try the GLB viewer**](https://dyskhitachi.github.io/kobra-s1-toolkit/) · [Open the CAD guide](https://dyskhitachi.github.io/kobra-s1-toolkit/scan.html) · [Discussions](https://github.com/DyskHITACHI/kobra-s1-toolkit/discussions)
 
 [![Blender diorama of the workspace](docs/diorama.webp)](https://dyskhitachi.github.io/kobra-s1-toolkit/)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 [![CI](https://github.com/DyskHITACHI/kobra-s1-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/DyskHITACHI/kobra-s1-toolkit/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DyskHITACHI/kobra-s1-toolkit/badge)](https://scorecard.dev/viewer/?uri=github.com/DyskHITACHI/kobra-s1-toolkit)
 
 Measure a part, prepare a CAD prompt and check the sliced file before printing. The optional Kobra S1 bridge shows printer status in a browser or Home Assistant.
 
