@@ -2,6 +2,10 @@
 
 [English](README.md) · **Polski** · [**Pobierz poradnik ↓**](https://github.com/DyskHITACHI/kobra-s1-toolkit/releases/download/v0.3.0/Scan-to-CAD.html)
 
+[**Obejrzyj dioramę**](https://dyskhitachi.github.io/kobra-s1-toolkit/?lang=pl) · [Otwórz poradnik CAD](https://dyskhitachi.github.io/kobra-s1-toolkit/scan.html?lang=pl)
+
+[![Diorama pokoju w Blenderze](docs/diorama.webp)](https://dyskhitachi.github.io/kobra-s1-toolkit/?lang=pl)
+
 Zmierz część, przygotuj instrukcję do CAD i sprawdź G-code przed drukiem. Opcjonalny mostek dla Kobra S1 pokazuje stan drukarki w przeglądarce lub Home Assistant.
 
 ## Szybki start
