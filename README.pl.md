@@ -8,11 +8,24 @@
 
 Zmierz część, przygotuj instrukcję do CAD i sprawdź G-code przed drukiem. Opcjonalny mostek dla Kobra S1 pokazuje stan drukarki w przeglądarce lub Home Assistant.
 
+**Stale rozwijam ten projekt.** [Napisz do mnie na GitHubie](https://github.com/DyskHITACHI/kobra-s1-toolkit/issues/new?template=help.md) po polsku lub angielsku. Podaj wersję, kroki i oczekiwany wynik. Usuń z logów klucze, adresy i dane osobowe. [Luki bezpieczeństwa zgłoś prywatnie](https://github.com/DyskHITACHI/kobra-s1-toolkit/security/advisories/new).
+
+## Jak wykorzystać projekt
+
+Poradnik działa bez drukarki. Wczytaj przykładową płytkę, wybierz Fusion i porównaj rozstaw otworów z pomiarem. Przed drukiem sprawdź G-code przez `kobra-preflight`. W pracowni taki proces może ułatwić porównywanie prób pasowania dla różnych materiałów.
+
+| Problem | Co sprawdzić |
+| --- | --- |
+| Drukarka offline | Ustaw KOBRA_MOONRAKER w tym samym terminalu i sprawdź adres Moonrakera. |
+| Błędny rozmiar po imporcie | Przed skalowaniem sprawdź jednostki i dwa niezależne wymiary. |
+| Przycisk zaznacza tekst | Użyj systemowego polecenia Kopiuj, gdy przeglądarka blokuje schowek. |
+
 ## Szybki start
 
 ```bash
 pip install -e .
-cp .env.example .env
+# Bash — zastąp przykład adresem swojej drukarki
+export KOBRA_MOONRAKER=http://192.0.2.20:7125
 kobra status
 ks1-sim chamber --material PLA --door cracked --top-lid riser --exhaust-fan 100 --minutes 180
 kobra-preflight model.gcode

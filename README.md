@@ -12,6 +12,18 @@
 
 Measure a part, prepare a CAD prompt and check the sliced file before printing. The optional Kobra S1 bridge shows printer status in a browser or Home Assistant.
 
+**I’m actively developing this project.** [Send me a question, bug report or idea](https://github.com/DyskHITACHI/kobra-s1-toolkit/issues/new?template=help.md) in English or Polish. Include the version, steps and expected result. Remove keys, addresses and personal details. [Report vulnerabilities privately](https://github.com/DyskHITACHI/kobra-s1-toolkit/security/advisories/new).
+
+## What you can do
+
+Try the guide without a printer. Load the spacer plate example, choose Fusion and compare the hole spacing with your measurements. For a real job, inspect the sliced file with `kobra-preflight`. A workshop could use the same process to compare fit tests across materials.
+
+| Problem | What to check |
+| --- | --- |
+| Printer offline | Export KOBRA_MOONRAKER in the same terminal and check the Moonraker URL. |
+| Size changes after import | Check units and two measured spans before scaling. |
+| Copy button selects text | Use the system Copy command if clipboard access is blocked. |
+
 ## Architecture
 
 ```mermaid
@@ -39,8 +51,8 @@ flowchart LR
 
 ```bash
 pip install -e .
-cp .env.example .env  # edit with your own LAN/Tailscale values (never commit .env)
-
+# Bash — replace this example with your printer URL
+export KOBRA_MOONRAKER=http://192.0.2.20:7125
 kobra status
 ks1-sim chamber --material PLA --door cracked --top-lid riser --exhaust-fan 100 --minutes 180
 ks1-sim fea --material PETG --length 80 --width 20 --height 6 --force 25 --walls 4 --infill 30 --orientation xy
